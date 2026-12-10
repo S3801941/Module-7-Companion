@@ -1,0 +1,11 @@
+# inventory/hosts.yml - references vault variables
+all:
+  children:
+    cisco_devices:
+      hosts:
+        Catalyst_8000v:
+          ansible_host: 10.10.20.48
+          ansible_network_os: ios
+          ansible_connection: ansible.netcommon.network_cli
+          ansible_user: "{{ device_username }}"
+          ansible_password: "{{ device_password }}"
