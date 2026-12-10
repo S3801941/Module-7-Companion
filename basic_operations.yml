@@ -1,0 +1,26 @@
+playbook_template = """
+---
+- name: Basic Network Device Operations  
+  hosts: cisco_devices
+  gather_facts: no
+  
+  tasks:
+    - name: Test device connectivity
+      ansible.netcommon.net_ping:
+      
+    - name: Gather basic device information
+      cisco.ios.ios_facts:
+      register: device_facts
+      
+    - name: Display device info
+      debug:
+        var: device_facts
+      
+    - name: Run show version command
+      cisco.ios.ios_command:
+        commands: ['show version']
+      register: version_output
+      
+    - name: Display version information
+      debug:
+        var: version_output
