@@ -1,4 +1,3 @@
-playbook_template = """
 ---
 - name: Basic Network Device Operations  
   hosts: cisco_devices
