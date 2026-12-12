@@ -4,9 +4,14 @@
   gather_facts: no
   
   tasks:
-    - name: Test device connectivity
-      ansible.netcommon.net_ping:
-      
+  
+    - name: Check SSH port
+      ansible.builtin.wait_for:
+        host: "{{ ansible_host }}"
+        port: 22
+        timeout: 10
+      delegate_to: localhost
+
     - name: Gather basic device information
       cisco.ios.ios_facts:
       register: device_facts
